@@ -2,7 +2,11 @@
 // import Accordion from "./components/Accordion";
 // import Modal from "./components/Modal";
 // import Tooltip from "./components/Tooltip";
-import AutoComplete from "./components/AutoComplete";
+// import AutoComplete from "./components/AutoComplete";
+
+import InfiniteScrollWithObserver from "./components/InfiniteScrollWithObserver";
+
+// import InfiniteScrollWithHeight from "./components/InfiniteScrollWithHeight";
 
 export default function App() {
   // const [isOpen, setIsOpen] = useState(false);
@@ -84,7 +88,9 @@ export default function App() {
           Hover Me
         </button>
       </Tooltip> */}
-      <AutoComplete items={["suresh", "ramesh", "mukesh"]} />
+      {/* <AutoComplete items={["suresh", "ramesh", "mukesh"]} /> */}
+      {/* <InfiniteScrollWithHeight /> */}
+      <InfiniteScrollWithObserver />
     </div>
   );
 }

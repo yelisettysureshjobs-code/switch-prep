@@ -33,21 +33,25 @@ Node *copyRandom(Node *cur)
         temp = temp->next->next;
     }
     // connect the random node for the newly added nodes
-    temp=cur;
-    while(temp!=nullptr){
-        if(temp->random==nullptr) continue;
-        temp->next->random=temp->random->next;
-        temp=temp->next->next;
+    temp = cur;
+    while (temp != nullptr)
+    {
+        if (temp->random == nullptr)
+            continue;
+        temp->next->random = temp->random->next;
+        temp = temp->next->next;
     }
     // break the new nodes and join them with each other;
-    temp=cur;
-    Node* ans= cur->next;
-    Node* tempAns=ans;
-    while(temp!=nullptr){
-        temp->next=temp->next->next;
-        tempAns->next=tempAns->next->next;
-        temp=temp->next;
-        tempAns=tempAns->next;
+    temp = cur;
+    Node *ans = cur->next;
+    Node *tempAns = ans;
+    while (temp != nullptr)
+    {
+        temp->next = temp->next->next;
+        if (tempAns->next != nullptr)
+            tempAns->next = tempAns->next->next;
+        temp = temp->next;
+        tempAns = tempAns->next;
     }
     return ans;
 }

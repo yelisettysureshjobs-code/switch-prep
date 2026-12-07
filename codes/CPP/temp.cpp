@@ -97,6 +97,7 @@ bool possibleBook2(vector<int> &v, int n, int k, int mid)
 }
 
 void helper(int ind, int t, vector<int> v, int n, vector<int> &ds, vector<vector<int>> &ans)
+
 {
 
     if (ind == n || t <= 0)
@@ -120,6 +121,7 @@ void helper(int ind, int t, vector<int> v, int n, vector<int> &ds, vector<vector
     }
     helper(ind + 1, t, v, n, ds, ans);
 }
+
 vector<vector<int>> combination(vector<int> v, int n, int t)
 {
     vector<vector<int>> ans;
@@ -127,6 +129,98 @@ vector<vector<int>> combination(vector<int> v, int n, int t)
     helper(0, t, v, n, ds, ans);
     return ans;
 }
+
+class Node
+{
+public:
+    int key, val;
+    Node *prev, *next;
+    Node(int key, int val)
+    {
+        this->key = key;
+        this->val = val;
+        this->prev = NULL;
+        this->next = NULL;
+    }
+};
+
+class LRUCache
+{
+public:
+    unordered_map<int, Node *> o;
+    Node *head, *tail;
+    int cap;
+    LRUCache(int cap)
+    {
+        this->cap = cap;
+        head = new Node(-1, -1);
+        tail = new Node(-1, -1);
+        head->next = tail;
+        tail->prev = head;
+    }
+    int get(int key)
+    {
+        if (o.find(key) == o.end())
+        {
+            return -1;
+        }
+        else
+        {
+            Node *cur = o[key];
+            cur->prev->next = cur->next;
+            cur->next->prev = cur->prev;
+            cur->next = head->next;
+            cur->next->prev = cur;
+            head->next = cur;
+            cur->prev = head;
+            return cur->val;
+        }
+    }
+    void put(int key, int val)
+    {
+        if (cap > 0)
+        {
+            cap--;
+            Node *cur = new Node(key, val);
+            cur->next = head->next;
+            cur->next->prev = cur;
+            head->next = cur;
+            cur->prev = head;
+            o[key] = cur;
+        }
+        else
+        {
+            if (o.find(key) != o.end())
+            {
+                Node *cur = o[key];
+                cur->prev->next = cur->next;
+                cur->next->prev = cur->prev;
+                cur->next = head->next;
+                cur->next->prev = cur;
+                head->next = cur;
+                cur->prev = head;
+                cur->val = val;
+            }
+            else
+            {
+                Node *cur = tail->prev;
+                tail->prev = tail->prev->prev;
+                tail->prev->next = tail;
+                cur->next = NULL;
+                cur->prev = NULL;
+                o.erase(cur->key);
+                delete cur;
+
+                Node *newNode = new Node(key, val);
+                newNode->next = head->next;
+                newNode->next->prev = newNode;
+                head->next = newNode;
+                newNode->prev = head;
+                o[key] = newNode;
+            }
+        }
+    }
+};
 
 int main()
 {
@@ -547,22 +641,21 @@ int main()
     //     }
     //     cout << l << endl;
     // }
-
-    int n, k;
-    cin >> n >> k;
-    vector<int> v(n, 0);
-    for (int i = 0; i < n; i++)
-    {
-        cin >> v[i];
-    }
-    sort(v.begin(), v.end());
-    vector<vector<int>> ans = combination(v, n, k);
-    for (vector<int> row : ans)
-    {
-        for (int element : row)
-        {
-            cout << element << " ";
-        }
-        cout << endl;
-    }
+    // int n, k;
+    // cin >> n >> k;
+    // vector<int> v(n, 0);
+    // for (int i = 0; i < n; i++)
+    // {
+    //     cin >> v[i];
+    // }
+    // sort(v.begin(), v.end());
+    // vector<vector<int>> ans = combination(v, n, k);
+    // for (vector<int> row : ans)
+    // {
+    //     for (int element : row)
+    //     {
+    //         cout << element << " ";
+    //     }
+    //     cout << endl;
+    // }
 }
